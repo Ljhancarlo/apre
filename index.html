@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS3 Studio · Aprende CSS Jugando y Practicando</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-badge">{ }</div>
+          <div>
+            <h1>CSS3 Studio Academy</h1>
+            <p>Teoría visual · Laboratorio CSS en vivo · Diccionario · Juegos</p>
+          </div>
+        </div>
+        <div class="xp-box">
+          <span class="xp-pill" id="xp-display">⭐ 0 XP</span>
+          <span class="streak-pill" id="streak-display">⚡ Racha: 0</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Secciones de aprendizaje CSS">
+        <button class="nav-btn active" data-tab="teoria">📖 Teoría y Box Model</button>
+        <button class="nav-btn" data-tab="laboratorio">🎨 Laboratorio y Retos</button>
+        <button class="nav-btn" data-tab="diccionario">📚 Diccionario CSS</button>
+        <button class="nav-btn" data-tab="juegos">🎮 Juegos CSS</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- ==================== TAB 1: TEORÍA Y BOX MODEL ==================== -->
+      <section id="tab-teoria" class="tab-panel active">
+        <div class="section-head">
+          <div>
+            <h2>Ruta de Aprendizaje CSS3</h2>
+            <p>Domina estilos, colores, Box Model, Flexbox, Grid, animaciones y diseño responsivo.</p>
+          </div>
+          <div class="filter-pills" id="lesson-level-filters">
+            <button class="pill active" data-level="TODOS">Todos</button>
+            <button class="pill" data-level="Básico">Básico</button>
+            <button class="pill" data-level="Intermedio">Intermedio</button>
+            <button class="pill" data-level="Avanzado">Avanzado</button>
+          </div>
+        </div>
+
+        <!-- Visualizador Interactivo del Box Model -->
+        <div class="boxmodel-card">
+          <div>
+            <h3>📦 Simulador Interactivo del Box Model (Caja CSS)</h3>
+            <p>Mueve los controles para entender al instante la diferencia entre <strong>margin</strong> (espacio exterior), <strong>border</strong> (borde) y <strong>padding</strong> (espacio interior).</p>
+            <div class="sliders">
+              <label>Margin (exterior): <strong id="val-margin">20px</strong>
+                <input type="range" id="rng-margin" min="0" max="50" value="20" />
+              </label>
+              <label>Border (borde): <strong id="val-border">6px</strong>
+                <input type="range" id="rng-border" min="0" max="18" value="6" />
+              </label>
+              <label>Padding (interior): <strong id="val-padding">20px</strong>
+                <input type="range" id="rng-padding" min="0" max="50" value="20" />
+              </label>
+              <label>Border-radius (esquinas): <strong id="val-radius">12px</strong>
+                <input type="range" id="rng-radius" min="0" max="40" value="12" />
+              </label>
+            </div>
+          </div>
+          <div class="bm-stage">
+            <div class="bm-margin-layer" id="bm-margin">
+              <span class="bm-tag">MARGIN</span>
+              <div class="bm-box" id="bm-box">
+                <div class="bm-content">CONTENIDO</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lessons-grid" id="lessons-container"></div>
+      </section>
+
+      <!-- ==================== TAB 2: LABORATORIO CSS Y RETOS ==================== -->
+      <section id="tab-laboratorio" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Laboratorio CSS en Vivo</h2>
+            <p>Escribe reglas CSS a la izquierda y mira cómo transforman el HTML al instante a la derecha.</p>
+          </div>
+          <span class="progress-badge" id="challenge-progress">Retos completados: 0 / 8</span>
+        </div>
+
+        <div class="challenges-bar" id="challenges-list"></div>
+
+        <div class="challenge-banner">
+          <div>
+            <strong id="challenge-title">Reto 1</strong>
+            <p id="challenge-desc"></p>
+          </div>
+          <div class="challenge-actions">
+            <button class="btn btn-outline" id="btn-hint" type="button">💡 Pista</button>
+            <button class="btn btn-primary" id="btn-verify" type="button">✔ Verificar CSS</button>
+          </div>
+        </div>
+        <div id="challenge-feedback" class="feedback-box hidden"></div>
+
+        <div class="lab-split">
+          <div class="editor-card">
+            <div class="editor-head">
+              <span>styles.css (Editable)</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm btn-outline" id="btn-reset-code" type="button">Reiniciar</button>
+                <button class="btn btn-sm btn-outline" id="btn-copy-code" type="button">Copiar</button>
+              </div>
+            </div>
+            <textarea id="css-editor" spellcheck="false"></textarea>
+            <div class="html-ref-bar">
+              <span>HTML base del reto:</span>
+              <code id="lab-html-ref"></code>
+            </div>
+          </div>
+          <div class="preview-card">
+            <div class="editor-head">
+              <span>Resultado Visual en Vivo</span>
+              <span class="live-dot">● EN VIVO</span>
+            </div>
+            <iframe id="css-preview" title="Vista previa CSS" sandbox="allow-same-origin"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: DICCIONARIO BUSCADOR CSS ==================== -->
+      <section id="tab-diccionario" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Diccionario Buscador de CSS3</h2>
+            <p>Busca cualquier propiedad o efecto en español (ej. <code>centrar</code>, <code>sombra</code>, <code>flex</code>, <code>grid</code>, <code>borde</code>, <code>color</code>, <code>animar</code>, <code>z-index</code>).</p>
+          </div>
+          <span class="progress-badge" id="dict-count">0 resultados</span>
+        </div>
+
+        <div class="search-panel">
+          <input
+            type="search"
+            id="dict-search"
+            placeholder="🔍 Buscar propiedad o efecto... ej: display, padding, margin, sombra, centrar, hover, grid, responsive"
+            autocomplete="off"
+          />
+          <div class="filter-pills" id="dict-category-filters"></div>
+        </div>
+
+        <div class="dict-grid" id="dict-results"></div>
+      </section>
+
+      <!-- ==================== TAB 4: JUEGOS CSS ==================== -->
+      <section id="tab-juegos" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Zona de Juegos CSS</h2>
+            <p>Entrena tu ojo de diseñador: alinea elementos con Flexbox, supera el Quiz y adivina la propiedad exacta.</p>
+          </div>
+          <div class="filter-pills" id="game-selector">
+            <button class="pill active" data-game="flex">🚀 Misión Flexbox</button>
+            <button class="pill" data-game="quiz">⚡ Quiz Relámpago</button>
+            <button class="pill" data-game="guess">🎯 Adivina la Propiedad</button>
+          </div>
+        </div>
+
+        <!-- Juego 1: Misión Flexbox -->
+        <div id="game-flex" class="game-card">
+          <div class="game-top">
+            <span id="flex-level-label">Nivel 1 de 6</span>
+            <span id="flex-score">Niveles superados: 0</span>
+          </div>
+          <p id="flex-goal-text" style="margin:0;font-size:1rem"></p>
+
+          <div class="flex-arena-wrap">
+            <div class="flex-arena target-layer" id="flex-target-layer"></div>
+            <div class="flex-arena player-layer" id="flex-player-layer"></div>
+          </div>
+
+          <div class="flex-controls">
+            <div class="field">
+              <label>justify-content (eje horizontal)</label>
+              <select id="sel-justify">
+                <option value="flex-start">flex-start (inicio)</option>
+                <option value="center">center (centro)</option>
+                <option value="flex-end">flex-end (final)</option>
+                <option value="space-between">space-between (separados)</option>
+                <option value="space-around">space-around (espacio alrededor)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>align-items (eje vertical)</label>
+              <select id="sel-align">
+                <option value="flex-start">flex-start (arriba)</option>
+                <option value="center">center (centro)</option>
+                <option value="flex-end">flex-end (abajo)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>flex-direction (dirección)</label>
+              <select id="sel-dir">
+                <option value="row">row (fila →)</option>
+                <option value="column">column (columna ↓)</option>
+                <option value="row-reverse">row-reverse (fila inversa ←)</option>
+              </select>
+            </div>
+          </div>
+
+          <pre class="code-box" id="flex-live-css"></pre>
+          <div id="flex-feedback" class="feedback-box hidden"></div>
+          <div class="game-footer" style="gap:10px">
+            <button class="btn btn-primary" id="btn-check-flex" type="button">✔ Comprobar Posición</button>
+            <button class="btn btn-outline" id="btn-next-flex" type="button">Siguiente Nivel →</button>
+          </div>
+        </div>
+
+        <!-- Juego 2: Quiz CSS -->
+        <div id="game-quiz" class="game-card hidden">
+          <div class="game-top">
+            <span id="quiz-counter">Pregunta 1</span>
+            <span id="quiz-score">Aciertos: 0</span>
+          </div>
+          <h3 id="quiz-question">Cargando...</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div id="quiz-feedback" class="feedback-box hidden"></div>
+          <div class="game-footer">
+            <button class="btn btn-primary" id="btn-next-quiz" type="button">Siguiente Pregunta →</button>
+          </div>
+        </div>
+
+        <!-- Juego 3: Adivina la propiedad -->
+        <div id="game-guess" class="game-card hidden">
+          <div class="game-top">
+            <span id="guess-counter">Reto 1</span>
+            <span id="guess-score">Aciertos: 0</span>
+          </div>
+          <p id="guess-prompt" style="margin:0;font-size:1.06rem;font-weight:600"></p>
+          <div id="guess-demo-box" class="guess-demo"></div>
+          <div class="fill-input-row">
+            <input type="text" id="guess-input" placeholder="Escribe la propiedad CSS (ej. border-radius)" autocomplete="off" />
+            <button class="btn btn-primary" id="btn-check-guess" type="button">Comprobar</button>
+            <button class="btn btn-outline" id="btn-next-guess" type="button">Siguiente →</button>
+          </div>
+          <div id="guess-feedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      CSS3 Studio Academy · Funciona 100% offline en tu navegador · Progreso guardado localmente
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
